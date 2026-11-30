@@ -2,10 +2,11 @@ import argparse
 import ollama
 
 def main():
-    parser = argparse.ArgumentParser(description="Genera texto con ollama.")
+    parser = argparse.ArgumentParser(description="Genera texto amb ollama.")
     parser.add_argument("prompt", type=str, help="El prompt a generar.")
-    parser.add_argument("--vegades", type=int, default=5, help="Número de repeticiones del prompt.")
-    parser.add_argument("--temperature", type=float, default=0.8, help="Temperatura del modelo.")
+    parser.add_argument("--vegades", type=int, default=5, help="Número de repeticions del prompt.")
+    parser.add_argument("--temperature", type=float, default=0.8, help="Temperatura del model.")
+    parser.add_argument("--seed", type=int, help="Sembra per reproduir els resultats.")
 
     args = parser.parse_args()
 
@@ -14,7 +15,14 @@ def main():
         "temperature": args.temperature
     }
 
+    if args.seed is not None:
+        options["seed"] = args.seed
+    
     print(f"Prompt: {args.prompt}")
+    if args.seed is not None:
+        print(f"seed: {options['seed']}")
+    else:
+        print("seed: None")
     print(f"vegades: {options['vegades']}")
     print(f"temperature: {options['temperature']}")
 
