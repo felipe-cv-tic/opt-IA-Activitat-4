@@ -1,0 +1,30 @@
+import argparse
+import ollama
+
+def main():
+    parser = argparse.ArgumentParser(description="Genera texto con ollama.")
+    parser.add_argument("prompt", type=str, help="El prompt a generar.")
+    parser.add_argument("--vegades", type=int, default=5, help="Número de repeticiones del prompt.")
+    parser.add_argument("--temperature", type=float, default=0.8, help="Temperatura del modelo.")
+
+    args = parser.parse_args()
+
+    options = {
+        "vegades": args.vegades,
+        "temperature": args.temperature
+    }
+
+    print(f"Prompt: {args.prompt}")
+    print(f"vegades: {options['vegades']}")
+    print(f"temperature: {options['temperature']}")
+
+    for i in range(1, args.vegades + 1):
+        response = ollama.generate(
+            model="gemma3:4b",
+            prompt=args.prompt,
+            options=options
+        )
+        print(f"{i}. {response['response']}")
+
+if __name__ == "__main__":
+    main()

@@ -79,16 +79,31 @@
 ## El vostre prompt final
 
 _Enganxeu aquí el prompt que heu donat al model per generar `lab.py`._
-
+ Crea un script en python, el fichero se llama lab.py. un ejemplo de llamada a este archivo es este:   python lab.py "prompt" --vegades 5 --temperature 0.8. El prompt es obligartorio, en formato texto,Si no s'indiqu
+... en, `--vegades` (enter) val 5 i `--temperature` (decimal) val 1. Les opcions s'escriuen amb nom (`--vegades`, `--temperature`) i en qualsevol ordre. Així, més endavant, hi podrem afegir més opcions sense trencar re
+... s.
+...    - Si s'executa sense cap argument, no ha de fallar amb un error: ha de mostrar l'ajuda (l'ús i les opcions) i sortir.
+...    - Fa servir el model `gemma3:4b`.
+...    - Repeteix el prompt les vegades indicades amb crides independents (sense historial, així no cal `/clear`).
+...    - Primer imprimeix les opcions que fa servir i, després, cada resposta numerada. Usa argparse, ejemplo de salida:  Prompt: Digues una paraula
+...      vegades: 3
+...      temperature: 0.8
+... 
+...      1. Algorisme
+...      2. Microprocessador
+...      3. Recursivitat
+...      ``` Responde con un codigo de un solo bloque, completo, sin comentarios. Usa la libreria ollama.generate(model=..., prompt=..., options={...})`, que **tots els paràmetres del model** (ara `temperature`; més en
+... davant `seed`, `top_k`, `top_p`, `num_predict`...) han d'anar dins del diccionari `options` i no com a arguments directes de `generate`, i que el text de la resposta és a `r["response"]`. Remarqueu-li que `generate
+... ` **no retorna el text directament**, sinó un objecte amb diversos camps, i que cal agafar-ne només el camp `response` abans de netejar-lo i imprimir-lo.
 Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
 
 ## Preguntes
 
 1. Quants intents us han calgut? Quins errors ha comès el model (nom del model, paràmetres, lectura dels arguments...) i com els heu resolt?
 
-   **Resposta:**
+   **Resposta:** 1
 
 2. Heu llegit el codi abans d'executar-lo? Per què és important entendre el que s'executa a l'ordinador, encara que l'hagi escrit un model?
 
-   **Resposta:**
+   **Resposta:** Si. És important ja que la IA no comprova els errors que pot tindre en certs contextes, això es feina del programador.
 
