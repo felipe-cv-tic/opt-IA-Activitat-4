@@ -2,7 +2,7 @@
 
 **Objectiu:** canviar la «personalitat» i els paràmetres del model de manera permanent creant-ne una variant.
 
-**Predicció (abans de començar):** el missatge de sistema canviarà només el to de la resposta o també el contingut?
+**Predicció (abans de començar):** el missatge de sistema canviarà només el to de la resposta o també el contingut? Crec que canviarà tant el to de la resposta com el seu contingut.
 
 **La vostra predicció:**
 
@@ -44,17 +44,17 @@ Deseu el fitxer `Modelfile` que heu creat en aquesta carpeta (`exercici-08/`).
 
 1. Quina diferència veieu entre `gemma3:4b` i la vostra variant amb el mateix prompt?
 
-   **Resposta:**
+   **Resposta:** La resposta del meu model no mostra codi, i és més curta, en canvi, gemma3:4b dona molts exemples.
 
 2. Dins la sessió del model nou, escriviu `/show parameters`: quina temperatura hi apareix? Quina relació té amb la línia `PARAMETER` del Modelfile?
 
-   **Resposta:**
+   **Resposta:**  La temperatura està marcada per el Modfile, i es de 0.3.
 
 3. Per què el missatge de sistema és tan important a l'hora de construir un assistent?
 
-   **Resposta:**
+   **Resposta:** Permet especificar la funció i la forma d'actuar del model, per tant aixi podem tindre models especifics per accions especifiques.
 
 4. Amb la personalitat que heu donat al model al pas 4, la resposta continuava sent útil i correcta? Quin risc té donar massa «personalitat» a un assistent?
 
-   **Resposta:**
+   **Resposta:** En el meu cas, la resposta no és molt útil. El principal risc d'això és que la personalitat del assistent pot forçar al mateix a no donar les respostes adequades, o útils.
 
