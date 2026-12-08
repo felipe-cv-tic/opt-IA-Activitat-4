@@ -106,4 +106,3 @@ Deseu l'script `lab.py` a l'arrel del repositori (no en aquesta carpeta).
 2. Heu llegit el codi abans d'executar-lo? Per què és important entendre el que s'executa a l'ordinador, encara que l'hagi escrit un model?
 
    **Resposta:** Si. És important ja que la IA no comprova els errors que pot tindre en certs contextes, això es feina del programador.
-

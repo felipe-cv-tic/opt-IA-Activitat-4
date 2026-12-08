@@ -4,7 +4,7 @@
 
 **Predicció (abans de començar):** què creieu que passarà si el model només pot triar entre 2 candidats? I si pot triar entre tots?
 
-**La vostra predicció:**
+**La vostra predicció:** Sempre tractara de triar el més probable
 
 - `top_k`: només es consideren els *k* tokens més probables (`top_k` 0 desactiva aquest límit).
 - `top_p`: només es consideren els tokens més probables fins a sumar aquesta probabilitat (`top_p` 1 vol dir tots).
@@ -35,23 +35,23 @@
 
 | Configuració | temperature | top_k | top_p | Emojis diferents (de 15) |
 | :- | :- | :- | :- | :- |
-| A (referència) | 1 | 0 | 1 | |
-| B | 1 | 2 | 1 | |
-| C | 1 | 0 | 0.3 | |
-| D | 2.5 | 0 | 1 | |
-| E | 2.5 | 64 | 0.95 | |
+| A (referència) | 1 | 0 | 1 | 3|
+| B | 1 | 2 | 1 | 2|
+| C | 1 | 0 | 0.3 | 1|
+| D | 2.5 | 0 | 1 | 7|
+| E | 2.5 | 64 | 0.95 | 4|
 
 ## Preguntes
 
 1. Ordeneu A, B i C de més a menys varietat. Per què `top_k` 2 i `top_p` 0.3 redueixen el nombre d'emojis diferents?
 
-   **Resposta:**
+   **Resposta:** Ordre: A,B,C. Perquè top_k =2 és un valor baix, per tant escollira entre les respostes més probables, i top_p es un marge petit, per tant el grup de respostes és també petit.
 
 2. Quin valor de `top_k` hauria de tenir la configuració B perquè el model es comportés com si la temperatura fos 0? Per què?
 
-   **Resposta:**
+   **Resposta:** Top_k = 1, ja que la temperatura 0 faria que el model esculli sempre la resposta més probable, per tant no hi ha on triar.
 
 3. Compareu les configuracions D i E. Quants emojis diferents surten a cada una? Quin és l'emoji més inesperat o amb menys sentit com a resposta, i a quina configuració ha aparegut? Per què `top_k` i `top_p` ajuden a evitar respostes sense sentit quan la temperatura és alta?
 
-   **Resposta:**
+   **Resposta:** En D han sortit 7 emojis i en E han sortit 4. L'emoji més extrany ha sigut un cerbell. Top_k i top_p força al model a escollir entre menys opcions com a resposta, per tant encara a tindre una temperatura molt alta, les opciones més improbables no surtirien.
 
