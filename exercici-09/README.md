@@ -2,9 +2,9 @@
 
 **Objectiu:** comparar un model petit i un de més gran amb els mateixos prompts i la mateixa configuració.
 
-**Predicció (abans de començar):** en què creieu que es notarà més la diferència entre el model petit i el gran?
+**Predicció (abans de començar):** en què creieu que es notarà més la diferència entre el model petit i el gran? 
 
-**La vostra predicció:**
+**La vostra predicció:** Crec que es notara sobretot en la qualitat de les respostes i la seva extensió.
 
 1. Descarregueu la versió d'1B paràmetres (la de 4B ja la teniu de la Preparació):
 
@@ -46,24 +46,24 @@
 
 | Prompt | gemma3:1b | gemma3:4b |
 | :- | :- | :- |
-| Lletres «r» a «strawberry» (la resposta correcta és 3) | | |
-| Lletres «r» a «ferrocarril» (la resposta correcta és 4) | | |
-| Frase en català (s'entén? té errors?) | | |
-| 17 × 23 (la resposta correcta és 391) | | |
-| Ha respost en català? | | |
-| Velocitat (tokens per segon) | | |
+| Lletres «r» a «strawberry» (la resposta correcta és 3) |2,38.52421439495795 t/s  |2, 11.426912893785703 t/s |
+| Lletres «r» a «ferrocarril» (la resposta correcta és 4) |X, 40.073896264712126 t/s |2, 13.075416386634833 t/s|
+| Frase en català (s'entén? té errors?) |"Aquí tens diverses frases sobre Barcelona, de vegades", 38.97161712323845 t/s |"Aquí tens una frase sobre Barcelona: "Barcelona",12.837893353052339 t/s |
+| 17 × 23 (la resposta correcta és 391) |"Certo, ecco come calcolare 17", 37.54853147693394 t/s |D'acord, anem a calcular 1, 12.534406947069705 t/s|
+| Ha respost en català? |No a totes |Si, a totes |
+| Velocitat (tokens per segon) |entre 37 i 40 tokens/s |entre 11 i 13 tokens/s |
 
 ## Preguntes
 
 1. Quines diferències de qualitat observeu entre els dos models?
 
-   **Resposta:**
+   **Resposta:** El model amb més parametres és melt lent d'executar pero dona millors respostes.
 
 2. I de velocitat? Quin és l'equilibri entre mida, qualitat i recursos?
 
-   **Resposta:**
+   **Resposta:** En un ordinador sense grafica dedicada el model gemma3:4b és la meitat de rapid que el d'1b parametres, pero les respostes son de millor qualitat, sobretot perquè mantè l'idioma amb el que el parles.
 
 3. Per què creieu que comptar lletres és difícil per a un LLM? (Pista: el model veu tokens, no lletres.)
 
-   **Resposta:**
+   **Resposta:** Crec que està relacionat amb la quantitat de tokens per la qual el model separa les paraules, ja que depenen de l'idioma o del context que tingui, podria confondre algunes lletres o oblidar-se d'altres.
 

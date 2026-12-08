@@ -58,5 +58,6 @@ def main():
         )
         print(f"{i}. {response['response']}")
         print(f"eval_count: {response.get('eval_count', 0)}")
+        print(f"tokens/s: {response.get('eval_count', 0) / response.get('eval_duration', 1) * 1e9}")
 if __name__ == "__main__":
     main()
