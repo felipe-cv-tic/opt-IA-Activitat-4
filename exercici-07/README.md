@@ -6,7 +6,7 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 **Predicció (abans de començar):** si el text és més llarg que el context, quina part creieu que oblidarà el model: el principi o el final?
 
-**La vostra predicció:**
+**La vostra predicció:** Crec que oblidara abans el principi.
 
 **Model d'aquest exercici:** feu servir `gemma3:1b` (`ollama pull gemma3:1b`). Els models multimodals, com `gemma3:4b`, no poden retallar el prompt: si el text no hi cap al context, Ollama dona un error (`the prompt is longer than the context length…`) en lloc de retallar-lo. En canvi, els models només de text, com `gemma3:1b`, el retallen i en conserven només el final, que és el que volem observar.
 
@@ -59,8 +59,8 @@ El **context** (`num_ctx`) és la «memòria de treball» del model: el nombre m
 
 | Mida del text | `num_ctx` 2048 | `num_ctx` 8192 |
 | :- | :- | :- |
-| 1000 tokens | | |
-| 6000 tokens | | |
+| 1000 tokens |si|si|
+| 6000 tokens |no|si|
 
 Un context més gran gasta més memòria RAM. Si l'ordinador va just, genereu un text de 3000 tokens i proveu `num_ctx` 2048 i 4096 en lloc de 8192. Atenció: Ollama no accepta contextos inferiors a 2048 tokens (si demaneu 512, el puja a 2048). Podeu comprovar el context real amb `ollama ps` en un altre terminal (columna `CONTEXT`).
 
@@ -70,17 +70,17 @@ Fixeu-vos que amb `num_ctx` 2048 el `prompt_eval_count` del text de 6000 tokens 
 
 1. Mireu la taula. Amb quines combinacions de mida del text i `num_ctx` recorda el codi el model i amb quines no? Quina relació hi ha entre la mida del text i `num_ctx`?
 
-   **Resposta:**
+   **Resposta:** Amb el text llarg i el context petit, el model no recorda el codi secret. Cuantes més paraules tingui un model amb context petit, abans haura d'eliminar la informació més antiga.
 
 2. Per què el model «omet» el principi del text quan aquest és més llarg que el context?
 
-   **Resposta:**
+   **Resposta:** El model necessita seguir llegint, pero si té el context ple, haura d'oblidar informació en ordre desde el començament.
 
 3. Quin problema pràctic us podeu trobar si feu servir un model local per resumir documents llargs?
 
-   **Resposta:**
+   **Resposta:** Es possible que si no fem servir un model amb un context molt gran, el model només resumeixi el maxim que el seu context li permeti.
 
 4. Si amb 2048 el model ha respost una cosa inventada o ha negat que hi hagi cap codi: per què és perillós que ho digui amb seguretat, en lloc de dir que no ho sap?
 
-   **Resposta:**
+   **Resposta:** Si nosaltres no sabem el context que tè, podem arribar a pensar que la seva resposta es certa, ja que no sabem si recorda tot o a eliminat informació del text original, ja que no ens ho diu.
 
