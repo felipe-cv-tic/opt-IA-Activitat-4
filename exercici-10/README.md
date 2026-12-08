@@ -4,7 +4,7 @@
 
 **Predicció (abans de començar):** si demaneu al model que respongui en JSON, la resposta es podrà llegir directament amb `json.loads`?
 
-**La vostra predicció:**
+**La vostra predicció:** Depenent de la qualitat de la resposta, si el model té molts parametres és més possible que si es pugui llegir amb json.loads, pero si no té molts parametres és possible que el json generat no compili en el loads.
 
 Aquest exercici no necessita `lab.py`: feu servir directament l'ordre `ollama run`.
 
@@ -21,20 +21,22 @@ Aquest exercici no necessita `lab.py`: feu servir directament l'ordre `ollama ru
    ollama run gemma3:4b --format json $prompt
    ```
 
-3. Repetiu les dues ordres 3 vegades. La temperatura per defecte és 1, així que cada resposta pot ser diferent. La resposta amb `--format json` continua sent JSON pur cada vegada?
+3. Repetiu les dues ordres 3 vegades. La temperatura per defecte és 1, així que cada resposta pot ser diferent. La resposta amb `--format json` continua sent JSON pur cada vegada? 
+La diferencia que es veu és en el embolcall de la resposta, que surt com ```json o no.
 4. Mireu el valor del camp `port` a les respostes: és un número o un text?
+Tots dos tipus de resposta, dona un format tipus text.
 
 ## Preguntes
 
 1. Per què fallaria `json.loads` amb la primera resposta (la de sense `--format`), si el contingut sembla correcte?
 
-   **Resposta:**
+   **Resposta:** Al no tindre l'embolcall informant que el contingut de la resposta té el format json, es possible que el json.loads falli per això. ja que intentaria llegir les marques de Markdown.
 
 2. Què fa `--format json`? Garanteix que les dades siguin correctes o només que el format sigui vàlid? (Penseu en el camp `port`.)
 
-   **Resposta:**
+   **Resposta:** El --format json garanteix només que el format sigui vàlid, ja que com es veu en el port, el possa en tipus text i no num, per tant el programa podria fallar per això encara que el json si carregaria.
 
 3. En quin tipus d'aplicació necessitaríeu que el model respongués sempre en JSON?
 
-   **Resposta:**
+   **Resposta:** Quan fem una aplicació amb una api, que es conecti amb un model i vulguem extreure una resposta, normalment es faria amb un format tipus json, que facilita el tractament de les dades en diferents tipus de programes. 
 
