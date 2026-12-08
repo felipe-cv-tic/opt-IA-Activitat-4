@@ -9,6 +9,7 @@ def main():
     parser.add_argument("--seed", type=int, help="Sembra per reproduir els resultats.")
     parser.add_argument("--top_k", type=int, help="Top k.")
     parser.add_argument("--top_p", type=float, help="Top p.")
+    parser.add_argument("--num_predict", type=int, default=-1, help="Número de predict.")
 
     args = parser.parse_args()
 
@@ -23,6 +24,8 @@ def main():
         options["top_k"] = args.top_k
     if args.top_p is not None:
         options["top_p"] = args.top_p
+    if args.num_predict is not None:
+        options["num_predict"] = args.num_predict
     
     print(f"Prompt: {args.prompt}")
     if args.seed is not None:
@@ -43,6 +46,6 @@ def main():
             options=options
         )
         print(f"{i}. {response['response']}")
-
+        print(f"eval_count: {response.get('eval_count', 0)}")
 if __name__ == "__main__":
     main()

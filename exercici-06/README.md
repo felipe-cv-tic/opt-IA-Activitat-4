@@ -4,7 +4,7 @@
 
 **Predicció (abans de començar):** si limiteu la resposta a 20 tokens, el model farà una resposta més curta o quedarà tallada?
 
-**La vostra predicció:**
+**La vostra predicció:** Crec que el model donara una resposta més curta.
 
 1. **Actualitzeu `lab.py`:** afegiu l'opció `--num_predict` (va dins d'`options` i només s'ha d'enviar si s'indica) i feu que, després de cada resposta, l'script imprimeixi el nombre de tokens generats (el camp `eval_count` de la resposta d'Ollama). **Comproveu** que el valor surt després de cada resposta: `python lab.py "Hola" --vegades 1 --temperature 0 --seed 1 --num_predict 10` ha de mostrar `seed` i `num_predict` entre les opcions i, després de la resposta, els tokens generats.
 2. Feu aquest prompt amb temperatura 0 i tres límits de tokens diferents: 20, 200 i sense límit (`-1`):
@@ -17,22 +17,25 @@
    ```
 
 3. A cada resposta, compareu el nombre de tokens generats (`eval_count`) amb el nombre de paraules de la resposta.
+Resposta 20 tokens: 11 paraules.
+Resposta 200 tokens: 101 paraules.
+Resposta 10 tokens: 4 paraules.
 
 ## Preguntes
 
 1. Què passa amb la resposta quan `num_predict` és 20?
 
-   **Resposta:**
+   **Resposta:** La resposta queda tallada.
 
 2. Compareu el començament de la resposta amb `num_predict` 200 i sense límit. El model «sap» que té un límit o simplement es talla? Com aconseguiríeu una resposta curta però completa?
 
-   **Resposta:**
+   **Resposta:** La resposta comença igual, per tant la resposta es talla quan especifiquem un maxim de tokens. Per tindre una resposta completa y més curta hauriem de dirle en el prompt que volem una resposta amb un limit de paraules.
 
 3. El valor d'`eval_count` coincideix amb el nombre de paraules? Per què creieu que no?
 
-   **Resposta:**
+   **Resposta:** No, els tokens no representa les paraules sino com les enten el model.
 
 4. En quin cas us interessaria limitar els tokens d'una resposta (cost, temps, interfície)?
 
-   **Resposta:**
+   **Resposta:** Es interesant limitar els tokens quan tenim un limit a gastar de tokens o volem respostes més rapides.
 
